@@ -1,0 +1,46 @@
+name: Instagram editorial - homologacao
+on:
+  push:
+    branches: [homologacao/instagram-editorial]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s scripts -p 'test_*editorial*.py' -v
+      - name: Compare production site with candidate
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374
+          python "$RUNNER_TEMP/base/scripts/generate_editorial_rss.py" --root "$RUNNER_TEMP/base" --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --output "$RUNNER_TEMP/base.xml"
+          python "$RUNNER_TEMP/base/scripts/stage_editorial_pages.py" --root "$RUNNER_TEMP/base" --rss "$RUNNER_TEMP/base.xml" --output "$RUNNER_TEMP/base-site"
+          python scripts/generate_editorial_rss.py --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --output "$RUNNER_TEMP/current.xml"
+          python scripts/stage_editorial_pages.py --rss "$RUNNER_TEMP/current.xml" --output "$RUNNER_TEMP/candidate-site"
+          python scripts/generate_instagram_editorial.py --baseline-ref 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --output-dir "$RUNNER_TEMP/candidate-site"
+          python - <<'PY'
+          import os, hashlib
+          from pathlib import Path
+          from xml.etree import ElementTree as E
+          t=Path(os.environ["RUNNER_TEMP"])
+          def scan(p): return {f.relative_to(p).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob("*") if f.is_file()}
+          a,b=scan(t/"base-site"),scan(t/"candidate-site")
+          assert set(b)-set(a)=={"instagram.html","rss-instagram.xml"}, (set(b)-set(a))
+          assert set(a).issubset(b) and all(b[k]==v for k,v in a.items())
+          assert len(E.parse(t/"candidate-site/rss-instagram.xml").findall("channel/item"))==0
+          print(f"IDENTICAL_ORIGINAL_FILES={len(a)}; ONLY_NEW=instagram.html,rss-instagram.xml; OLD_RSS_SHA256={a['rss.xml']}")
+          PY
+      - name: Build representative preview without publication
+        run: python scripts/generate_instagram_editorial.py --baseline-ref 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --preview-existing --output-dir "$RUNNER_TEMP/instagram-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-editorial-preview
+          path: ${{ runner.temp }}/instagram-preview/
+          retention-days: 14
