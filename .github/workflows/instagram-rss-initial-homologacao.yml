@@ -1,0 +1,55 @@
+name: Instagram RSS initial items - homologacao
+on:
+  push:
+    branches: [homologacao/instagram-rss-inicial]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s scripts -p 'test_*editorial*.py' -v
+      - name: Verify initial entries and preservation
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" 47fe49cf39dcb8e6565ea13eff8a417966c21a94
+          for variant in base candidate; do
+            if [ "$variant" = base ]; then root="$RUNNER_TEMP/base"; else root="."; fi
+            python "$root/scripts/generate_editorial_rss.py" --root "$root" --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --now 2026-12-09T14:58:00-03:00 --output "$RUNNER_TEMP/$variant/rss.xml"
+            python "$root/scripts/generate_instagram_editorial.py" --root "$root" --baseline-ref 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374 --cutoff 2026-12-09 --now 2026-12-09T14:58:00-03:00 --output-dir "$RUNNER_TEMP/$variant"
+          done
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          sys.path.insert(0,"scripts")
+          import generate_instagram_editorial as ig
+          t=Path(os.environ["RUNNER_TEMP"])
+          for name in ("rss.xml","instagram.html"):
+              assert (t/"base"/name).read_bytes()==(t/"candidate"/name).read_bytes(), name
+          def items(variant):
+              return ET.parse(t/variant/"rss-instagram.xml").findall("channel/item")
+          before,after=items("base"),items("candidate")
+          urls=[i.findtext("link") for i in after]
+          expected={ig.BASE+s for s in ig.INITIAL_ARTICLES}
+          assert len(expected)==3 and expected.issubset(urls)
+          assert len(urls)==len(set(urls))
+          assert set(urls)==expected|{i.findtext("link") for i in before}
+          for i in after:
+              assert i.findtext("guid")==i.findtext("link")
+              assert i.find("media:content",ig.NS) is not None
+              assert 0<len(i.findtext("description"))<=1200
+          print("INITIAL_ITEMS_OK",len(after),[(i.findtext("title"),len(i.findtext("description"))) for i in after])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-rss-initial-preview
+          path: ${{ runner.temp }}/candidate/rss-instagram.xml
+          retention-days: 7
