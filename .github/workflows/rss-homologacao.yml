@@ -22,6 +22,8 @@ jobs:
         run: python scripts/generate_editorial_rss.py --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --output /tmp/youp-rss/rss.xml
       - name: Validar XML
         run: python -c "import xml.etree.ElementTree as E; r=E.parse('/tmp/youp-rss/rss.xml'); assert r.getroot().tag=='rss'; assert r.find('channel/link').text=='https://www.youpconsultoria.com/'; print('RSS XML OK')"
+      - name: Homologar pacote estatico sem deploy
+        run: python scripts/stage_editorial_pages.py --rss /tmp/youp-rss/rss.xml --output "$RUNNER_TEMP/youp-pages"
       - uses: actions/upload-artifact@v4
         with:
           name: youp-rss-homologacao
