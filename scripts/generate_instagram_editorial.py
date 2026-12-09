@@ -123,21 +123,36 @@ def bio_page(source):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal YOUP | Links do Instagram</title><meta name="description" content="Artigos, matérias e colunas do Portal YOUP. Encontre o conteúdo visto no Instagram.">
 <link rel="canonical" href="https://www.youpconsultoria.com/instagram.html">
+<link rel="icon" type="image/jpeg" href="/FAVICON.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#151515;--paper:#f8f5ef;--gold:#c5a05a;--muted:#58534b}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
-header,main,footer{max-width:1080px;margin:auto;padding:28px 20px}header{text-align:center;padding-top:44px}
-.wordmark{font-size:48px;font-weight:800;letter-spacing:.16em;line-height:1}.brand-sub{font-size:12px;letter-spacing:.28em;font-weight:700;color:#84652c}
-.kicker{margin:24px 0 6px;color:#745a29;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
-h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0 0 12px}header p{max-width:580px;margin:0 auto 20px;color:var(--muted)}
-.home{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:8px;padding:12px 22px;font-weight:650}
+:root{color-scheme:light;--ink:#151515;--paper:#F8F5EF;--gold:#C5A059;--muted:#514D46;--line:#D8D0C2;--gold-ink:#75561E}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 'Montserrat',Arial,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:28px 20px}
+header{text-align:center;padding-top:42px;padding-bottom:32px;border-bottom:1px solid var(--gold)}
+.brand-mark{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 12px;mix-blend-mode:multiply}
+.wordmark{display:inline-block;color:var(--ink);font-size:clamp(19px,4.2vw,30px);font-weight:900;letter-spacing:2px;line-height:1.2;text-transform:uppercase}
+.wordmark span{color:var(--gold)}
+.kicker{margin:26px 0 8px;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
+h1{font-size:clamp(25px,4.5vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.2;margin:0 auto 14px;max-width:750px}
+header p{max-width:580px;margin:0 auto 22px;color:var(--muted);font-size:14px}
+.home{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);text-decoration:none;border-radius:4px;padding:12px 22px;font-weight:700;font-size:12px;letter-spacing:.045em;text-transform:uppercase}
+.home:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{display:block;overflow:hidden;border:1px solid #ddd6ca;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 3px 12px #15151508}
-.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#e5dfd4}.card div{padding:17px}
-.category{font-size:11px;color:#745a29;font-weight:700;text-transform:uppercase;letter-spacing:.04em}h2{font-size:17px;line-height:1.35;margin:8px 0 14px}.read{font-size:13px;font-weight:700;color:#745a29}
-a:focus-visible{outline:3px solid #84652c;outline-offset:4px}a:hover h2{text-decoration:underline}footer{text-align:center;border-top:1px solid #ddd6ca;color:var(--muted);font-size:13px}.empty{text-align:center}
-@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.grid{grid-template-columns:1fr}header,main,footer{padding:22px 16px}.card{display:grid;grid-template-columns:112px minmax(0,1fr)}.card img{width:112px;height:100%;min-height:126px;aspect-ratio:auto}.card div{padding:12px}h2{font-size:15px}.wordmark{font-size:40px}}
-</style></head><body><header><div class="wordmark" aria-label="YOUP">YOUP</div><div class="brand-sub">CONSULTORIA</div><p class="kicker">Portal editorial</p><h1>Encontre a matéria que você viu no Instagram</h1><p>Notícias, artigos e colunas sobre carreira, liderança e negócios. Selecione uma publicação para ler o conteúdo completo.</p><a class="home" href="https://www.youpconsultoria.com/">Acessar o portal YOUP</a></header><main><div class="grid">'''+("".join(cards) or empty)+'''</div></main><footer>'''+esc(BRAND)+'''</footer></body></html>'''
+.card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 2px 8px #15151508}
+.card:hover{border-color:var(--gold)}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--paper)}
+.card div{padding:18px;border-top:2px solid var(--gold)}
+.category{font-size:10px;color:var(--gold-ink);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+h2{font-size:16px;font-weight:700;line-height:1.45;margin:8px 0 14px;overflow-wrap:anywhere}
+.read{font-size:11px;font-weight:800;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.04em}
+a:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}a:hover h2{text-decoration:underline}
+footer{text-align:center;border-top:1px solid var(--gold);color:var(--muted);font-size:12px;font-weight:600}.empty{text-align:center}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr;gap:12px}header,main,footer{padding:22px 16px}.brand-mark{width:44px;height:44px}.card{display:grid;grid-template-columns:112px minmax(0,1fr)}.card img{width:112px;height:100%;min-height:126px;aspect-ratio:auto}.card div{padding:12px;border-top:0;border-left:2px solid var(--gold)}h2{font-size:14px}.read{font-size:10px}}
+</style></head><body><header><img class="brand-mark" src="/FAVICON.jpg" alt="" width="52" height="52"><div class="wordmark" aria-label="YOUP Consultoria">YOUP <span>CONSULTORIA</span></div><p class="kicker">Portal editorial</p><h1>Encontre a matéria que você viu no Instagram</h1><p>Notícias, artigos e colunas sobre carreira, liderança e negócios. Selecione uma publicação para ler o conteúdo completo.</p><a class="home" href="https://www.youpconsultoria.com/">Acessar o portal YOUP</a></header><main><div class="grid">'''+("".join(cards) or empty)+'''</div></main><footer>'''+esc(BRAND)+'''</footer></body></html>'''
 
 def main():
     p=argparse.ArgumentParser()
