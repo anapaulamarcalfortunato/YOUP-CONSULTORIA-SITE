@@ -1,0 +1,55 @@
+# Production candidate: publish only from main after Pages source is switched.
+name: YOUP Pages with editorial RSS
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+concurrency:
+  group: youp-pages-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate editorial generator
+        run: python -m unittest discover -s scripts -p 'test_editorial_rss.py' -v
+      - name: Build editorial feed
+        env:
+          BASELINE: '4cc149a5c8645e2884c6d5f3057611942776c7b4'
+          CUTOFF: '2026-12-09'
+        run: |
+          test -n "$BASELINE" && test -n "$CUTOFF"
+          python scripts/generate_editorial_rss.py --baseline-ref "$BASELINE" --cutoff "$CUTOFF" --output "$RUNNER_TEMP/youp-rss.xml"
+      - name: Assemble and verify static site
+        run: python scripts/stage_editorial_pages.py --rss "$RUNNER_TEMP/youp-rss.xml" --output "$RUNNER_TEMP/youp-pages"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/youp-pages
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static site
+        id: deployment
+        uses: actions/deploy-pages@v4

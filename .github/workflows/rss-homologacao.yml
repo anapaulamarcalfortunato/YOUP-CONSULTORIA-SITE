@@ -1,0 +1,31 @@
+name: RSS editorial - homologacao
+on:
+  push:
+    branches:
+      - homologacao/rss-editorial
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes unitarios
+        run: python -m unittest discover -s scripts -p 'test_editorial_rss.py' -v
+      - name: Gerar RSS de homologacao
+        run: python scripts/generate_editorial_rss.py --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --output /tmp/youp-rss/rss.xml
+      - name: Validar XML
+        run: python -c "import xml.etree.ElementTree as E; r=E.parse('/tmp/youp-rss/rss.xml'); assert r.getroot().tag=='rss'; assert r.find('channel/link').text=='https://www.youpconsultoria.com/'; print('RSS XML OK')"
+      - name: Homologar pacote estatico sem deploy
+        run: python scripts/stage_editorial_pages.py --rss /tmp/youp-rss/rss.xml --output "$RUNNER_TEMP/youp-pages"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youp-rss-homologacao
+          path: /tmp/youp-rss/rss.xml
+          retention-days: 14
