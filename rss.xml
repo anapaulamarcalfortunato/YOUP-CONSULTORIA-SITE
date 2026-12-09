@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>YOUP Consultoria | Publicações</title>
+    <link>https://www.youpconsultoria.com/</link>
+    <description>Artigos, notícias e colunas de carreira, liderança e negócios.</description>
+    <language>pt-BR</language>
+    <atom:link href="https://www.youpconsultoria.com/rss.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
