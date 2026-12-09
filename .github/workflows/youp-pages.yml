@@ -35,6 +35,10 @@ jobs:
           python scripts/generate_editorial_rss.py --baseline-ref "$BASELINE" --cutoff "$CUTOFF" --output "$RUNNER_TEMP/youp-rss.xml"
       - name: Assemble and verify static site
         run: python scripts/stage_editorial_pages.py --rss "$RUNNER_TEMP/youp-rss.xml" --output "$RUNNER_TEMP/youp-pages"
+      - name: Validate Instagram editorial generator
+        run: python -m unittest discover -s scripts -p 'test_instagram_editorial.py' -v
+      - name: Generate independent Instagram RSS and link in bio
+        run: python scripts/generate_instagram_editorial.py --baseline-ref 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374 --cutoff 2026-12-09 --output-dir "$RUNNER_TEMP/youp-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

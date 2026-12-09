@@ -10,6 +10,9 @@ from xml.etree import ElementTree as ET
 
 EXCLUDE = {
     "scripts/generate_editorial_rss.py",
+    "scripts/generate_instagram_editorial.py",
+    "scripts/test_instagram_editorial.py",
+    "docs/instagram-editorial.md",
     "scripts/test_editorial_rss.py",
     "scripts/stage_editorial_pages.py",
     "docs/rss-editorial.md",
