@@ -153,6 +153,29 @@ footer{text-align:center;border-top:1px solid var(--gold);color:var(--muted);fon
 @media(max-width:480px){.grid{grid-template-columns:1fr;gap:12px}header,main,footer{padding:22px 16px}.card{display:grid;grid-template-columns:112px minmax(0,1fr)}.card img{width:112px;height:100%;min-height:126px;aspect-ratio:auto}.card div{padding:12px;border-top:0;border-left:2px solid var(--gold)}h2{font-size:14px}.read{font-size:10px}}
 </style></head><body><header><div class="wordmark" aria-label="YOUP Consultoria">YOUP <span>CONSULTORIA</span></div><p class="brand-tagline">Carreira, liderança e negócios.</p><h1>Encontre a matéria que você viu no Instagram</h1><p>Notícias, artigos e colunas sobre carreira, liderança e negócios. Selecione uma publicação para ler o conteúdo completo.</p><a class="home" href="https://www.youpconsultoria.com/">Acessar o portal YOUP</a></header><main><div class="grid">'''+("".join(cards) or empty)+'''</div></main><footer>'''+esc(BRAND)+'''</footer></body></html>'''
 
+# Fixed onboarding set: never rotate or import the entire historical archive.
+INITIAL_ARTICLES = (
+    "materia-atualizacao-da-nr-1-impoe-controle-corporativo-de-riscos-psicossociais-diante-da-alta-de-afastamentos.html",
+    "coluna-rogerio-pires-um-hacker-pode-parar-sua-empresa-e-a-conta-pode-ser-bilionaria.html",
+    "coluna-fernanda-santarini-falar-do-seu-trabalho-nao-te-torna-arrogante.html",
+)
+
+def add_initial_articles(source, all_items, filenames=INITIAL_ARTICLES):
+    from email.utils import parsedate_to_datetime
+    result = copy.deepcopy(source)
+    channel = result.find("channel")
+    entries = {item.findtext("link"): item for item in channel.findall("item")}
+    wanted = {BASE + name for name in filenames}
+    for item in all_items.findall("channel/item"):
+        link = item.findtext("link")
+        if link in wanted and link not in entries:
+            entries[link] = copy.deepcopy(item)
+    for item in channel.findall("item"):
+        channel.remove(item)
+    for item in sorted(entries.values(), key=lambda x: (parsedate_to_datetime(x.findtext("pubDate")), x.findtext("link")), reverse=True):
+        channel.append(item)
+    return result
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--root",type=Path,default=Path("."))
@@ -167,6 +190,7 @@ def main():
     baseline=set(subprocess.check_output(["git","-C",str(a.root),"ls-tree","-z","--name-only",a.baseline_ref],text=True).split("\0"))
     all_items,_=editorial.build(a.root,now,set(),date(1900,1,1))
     source,stats=editorial.build(a.root,now,baseline,a.cutoff)
+    source = add_initial_articles(source, all_items)
     if a.preview_existing:
         source=copy.deepcopy(all_items)
         ch=source.find("channel")
