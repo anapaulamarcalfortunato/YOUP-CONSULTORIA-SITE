@@ -132,12 +132,11 @@ def bio_page(source):
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 'Montserrat',Arial,sans-serif}
 header,main,footer{max-width:1080px;margin:auto;padding:28px 20px}
 header{text-align:center;padding-top:42px;padding-bottom:32px;border-bottom:1px solid var(--gold)}
-.brand-mark{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 12px;mix-blend-mode:multiply}
-.wordmark{display:inline-block;color:var(--ink);font-size:clamp(19px,4.2vw,30px);font-weight:900;letter-spacing:2px;line-height:1.2;text-transform:uppercase}
+.wordmark{display:inline-block;color:var(--ink);font-size:clamp(19px,4.2vw,30px);font-weight:800;letter-spacing:0;line-height:1.2;text-transform:uppercase}
 .wordmark span{color:var(--gold)}
-.kicker{margin:26px 0 8px;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
 h1{font-size:clamp(25px,4.5vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.2;margin:0 auto 14px;max-width:750px}
 header p{max-width:580px;margin:0 auto 22px;color:var(--muted);font-size:14px}
+header .brand-tagline{margin:16px auto 28px;color:var(--ink);font-size:16px;font-weight:400}
 .home{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);text-decoration:none;border-radius:4px;padding:12px 22px;font-weight:700;font-size:12px;letter-spacing:.045em;text-transform:uppercase}
 .home:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -151,8 +150,8 @@ h2{font-size:16px;font-weight:700;line-height:1.45;margin:8px 0 14px;overflow-wr
 a:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}a:hover h2{text-decoration:underline}
 footer{text-align:center;border-top:1px solid var(--gold);color:var(--muted);font-size:12px;font-weight:600}.empty{text-align:center}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.grid{grid-template-columns:1fr;gap:12px}header,main,footer{padding:22px 16px}.brand-mark{width:44px;height:44px}.card{display:grid;grid-template-columns:112px minmax(0,1fr)}.card img{width:112px;height:100%;min-height:126px;aspect-ratio:auto}.card div{padding:12px;border-top:0;border-left:2px solid var(--gold)}h2{font-size:14px}.read{font-size:10px}}
-</style></head><body><header><img class="brand-mark" src="/FAVICON.jpg" alt="" width="52" height="52"><div class="wordmark" aria-label="YOUP Consultoria">YOUP <span>CONSULTORIA</span></div><p class="kicker">Portal editorial</p><h1>Encontre a matéria que você viu no Instagram</h1><p>Notícias, artigos e colunas sobre carreira, liderança e negócios. Selecione uma publicação para ler o conteúdo completo.</p><a class="home" href="https://www.youpconsultoria.com/">Acessar o portal YOUP</a></header><main><div class="grid">'''+("".join(cards) or empty)+'''</div></main><footer>'''+esc(BRAND)+'''</footer></body></html>'''
+@media(max-width:480px){.grid{grid-template-columns:1fr;gap:12px}header,main,footer{padding:22px 16px}.card{display:grid;grid-template-columns:112px minmax(0,1fr)}.card img{width:112px;height:100%;min-height:126px;aspect-ratio:auto}.card div{padding:12px;border-top:0;border-left:2px solid var(--gold)}h2{font-size:14px}.read{font-size:10px}}
+</style></head><body><header><div class="wordmark" aria-label="YOUP Consultoria">YOUP <span>CONSULTORIA</span></div><p class="brand-tagline">Carreira, liderança e negócios.</p><h1>Encontre a matéria que você viu no Instagram</h1><p>Notícias, artigos e colunas sobre carreira, liderança e negócios. Selecione uma publicação para ler o conteúdo completo.</p><a class="home" href="https://www.youpconsultoria.com/">Acessar o portal YOUP</a></header><main><div class="grid">'''+("".join(cards) or empty)+'''</div></main><footer>'''+esc(BRAND)+'''</footer></body></html>'''
 
 def main():
     p=argparse.ArgumentParser()

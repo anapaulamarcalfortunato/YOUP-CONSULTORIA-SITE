@@ -1,0 +1,58 @@
+name: Instagram header - homologacao
+on:
+  push:
+    branches: [homologacao/instagram-cabecalho]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test editorial functionality
+        run: python -m unittest discover -s scripts -p 'test_*editorial*.py' -v
+      - name: Verify feeds and links unchanged
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" a46b38d9bcb9c9d7bce3ea8d37a7f43c1987318c
+          for pair in base candidate; do
+            if [ "$pair" = base ]; then root="$RUNNER_TEMP/base"; else root="."; fi
+            python "$root/scripts/generate_editorial_rss.py" --root "$root" --baseline-ref 4cc149a5c8645e2884c6d5f3057611942776c7b4 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --output "$RUNNER_TEMP/$pair/rss.xml"
+            python "$root/scripts/generate_instagram_editorial.py" --root "$root" --baseline-ref 0ece7d0f6ec496b8c95fed7a6795e3094fa7e374 --cutoff 2026-12-09 --now 2026-12-09T18:00:00-03:00 --preview-existing --output-dir "$RUNNER_TEMP/$pair"
+          done
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from html.parser import HTMLParser
+          t=Path(os.environ["RUNNER_TEMP"])
+          for name in ("rss.xml","rss-instagram.xml"):
+              assert (t/"base"/name).read_bytes()==(t/"candidate"/name).read_bytes(), name
+          class Page(HTMLParser):
+              def __init__(self): super().__init__(); self.links=[]; self.media=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="a": self.links.append(a.get("href"))
+                  if tag=="img" and a.get("class")!="brand-mark": self.media.append(a.get("src"))
+          pages=[]
+          for variant in ("base","candidate"):
+              p=Page(); p.feed((t/variant/"instagram.html").read_text(encoding="utf-8")); pages.append(p)
+          assert pages[0].links==pages[1].links
+          assert pages[0].media==pages[1].media
+          assert len(pages[1].links)==61
+          html=(t/"candidate"/"instagram.html").read_text(encoding="utf-8")
+          assert "family=Montserrat" in html and "YOUP <span>CONSULTORIA</span>" in html
+          assert 'class="brand-mark"' not in html and 'Portal editorial' not in html
+          assert '<p class="brand-tagline">Carreira, liderança e negócios.</p>' in html
+          assert Path("FAVICON.jpg").is_file()
+          print("VISUAL_ONLY_OK: two feeds byte-identical; links=",len(pages[1].links),"article_images=",len(pages[1].media))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-header-preview
+          path: ${{ runner.temp }}/candidate/instagram.html
+          retention-days: 7
