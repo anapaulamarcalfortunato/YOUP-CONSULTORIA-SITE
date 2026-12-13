@@ -192,6 +192,7 @@ h2 { font-size: 21px; }
 .site-footer { padding: 50px 20px 40px; }
 }
 </style>
+<script defer src="youp-leitura-colunas-v1.js"></script>
 <!-- YOUP-EDITORIAL YE-58312387-67E V1 -->
 </head>
 <body>
@@ -400,6 +401,7 @@ fetch('index.html')
 .then(html => {
 const parser = new DOMParser();
 const doc = parser.parseFromString(html, 'text/html');
+document.dispatchEvent(new CustomEvent('youp:indice-colunas', {detail: doc}));
 
 const nav = doc.querySelector('.article-nav');
 const catNav = doc.querySelector('.editorial-nav-wrapper');

@@ -197,6 +197,7 @@
             .sticky-bottom-wrapper { max-width: 100%; }
         }
     </style>
+<script defer src="youp-leitura-colunas-v1.js"></script>
 </head>
 <body>
     <div id="progress-container"><div id="progress-bar"></div></div>
@@ -342,6 +343,7 @@
                 .then(html => {
                     const parser = new DOMParser();
                     const doc = parser.parseFromString(html, 'text/html');
+                    document.dispatchEvent(new CustomEvent('youp:indice-colunas', {detail: doc}));
 
                     // Puxa o cabeçalho superior e o menu de categorias do index
                     const nav = doc.querySelector('.article-nav');
