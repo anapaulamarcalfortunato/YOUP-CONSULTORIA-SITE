@@ -1,4 +1,4 @@
-/* YOUP Consultoria · Colunas 1.0.0. Só apresentação. Reutiliza o índice já lido pelo site. */
+/* YOUP Consultoria · Colunas 1.0.1. Só apresentação. Reutiliza o índice já lido pelo site. */
 (() => {
   'use strict';
   const artigo = document.querySelector('main.article-main > article#conteudo-artigo');
@@ -148,7 +148,7 @@
       return el;
     }
     const css=criar('style','',`
-      :host{display:block;margin:clamp(30px,5vw,46px) 0;color:#151515;font-family:inherit;
+      :host{display:block;margin:clamp(30px,5vw,46px) 0!important;color:#151515;font-family:inherit;
         line-height:1.4;text-align:left;break-inside:avoid}
       *{box-sizing:border-box}
       .related-articles-section{border-top:2px solid #C5A05A;padding-top:18px}
