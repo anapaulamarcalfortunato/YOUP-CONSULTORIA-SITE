@@ -106,5 +106,75 @@
   {"id_colunista":"paulo-breha","url":"coluna-paulo-breha-a-troca-de-presente-e-a-primeira-venda-de-janeiro.html","titulo":"A troca de presente é a primeira venda de janeiro","descricao":"Como transformar o fluxo de trocas pós-Natal em uma oportunidade de fidelização e receita incremental no varejo físico."},
   {"id_colunista":"aurea-santos","url":"coluna-aurea-santos-rh-nao-e-uma-area-que-cuida-de-pessoas-e-eu-vou-te-provar.html","titulo":"RH não é uma área que cuida de pessoas e eu vou te provar","descricao":"Reduzir o RH ao cuidado desconsidera sua atuação estratégica. Entenda por que a área deve atuar como arquiteta de soluções integradas aos resultados do negócio."},
   {"id_colunista":"jose-reale","url":"coluna-jose-reale-negociacao-coletiva-tst-reconhece-a-validade-do-divisor-220-para-jornada-de-40-horas-semanais.html","titulo":"NEGOCIAÇÃO COLETIVA: TST RECONHECE A VALIDADE DO DIVISOR 220 PARA JORNADA DE 40  HORAS SEMANAIS.","descricao":"Entenda a decisão do TST (Tema 316) que reconheceu a validade do divisor 220 para jornadas de 40 horas semanais quando pactuado em negociação coletiva."},
-  {"id_colunista":"simone-vieira","url":"coluna-simone-vieira-9-independencia-financeira-por-que-autonomia-tambem-e-poder-de-escolha.html","titulo":"#9 — INDEPENDÊNCIA FINANCEIRA: POR QUE AUTONOMIA TAMBÉM É PODER DE ESCOLHA?","descricao":"Reflexão sobre como a autonomia financeira vai além da renda, garantindo liberdade de decisão, segurança e poder de escolha para as mulheres."}
+  {"id_colunista":"simone-vieira","url":"coluna-simone-vieira-9-independencia-financeira-por-que-autonomia-tambem-e-poder-de-escolha.html","titulo":"#9 — INDEPENDÊNCIA FINANCEIRA: POR QUE AUTONOMIA TAMBÉM É PODER DE ESCOLHA?","descricao":"Reflexão sobre como a autonomia financeira vai além da renda, garantindo liberdade de decisão, segurança e poder de escolha para as mulheres."},
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-antes-de-procurar-uma-nova-posicao-compreenda-onde-sua-experiencia-pode-resolver-problemas.html",
+    "titulo": "Onde sua experiência realmente resolve problemas?",
+    "descricao": "Buscar uma nova cadeira executiva sem diagnosticar o arquétipo exato de dor corporativa que você soluciona gera frustração e risco de transição precoce.",
+    "data_publicacao": "2026-12-13"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-compartilhar-conhecimento-tambem-e-aprender-por-que-executivos-que-ensinam-dominam-o-c-suite.html",
+    "titulo": "Compartilhar Conhecimento Também É Aprender",
+    "descricao": "Descubra como o ato deliberado de compartilhar conhecimento e mentorar talentos acelera a senioridade executiva, amplia o capital político e protege o Valuation.",
+    "data_publicacao": "2026-11-21"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-metodologia-stare-destrave-carreira-c-level.html",
+    "titulo": "Conheça a Nossa Metodologia S.T.A.R.E. e Destrave a Sua Carreira",
+    "descricao": "Descubra como a Metodologia S.T.A.R.E. ajuda executivos a destravar suas carreiras, construir autoridade e assumir cadeiras no C-Level.",
+    "data_publicacao": "2026-09-08"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-elas-no-radar-gargalo-prestigio-boards.html",
+    "titulo": "O Paradoxo do Prestígio e o Gargalo Feminino nos Conselhos",
+    "descricao": "A Harvard Business Review revela como a exigência por 'prestígio' atua como barreira para mulheres em Boards. Entenda como isso destrói o Culture Add e o Valuation das empresas.",
+    "data_publicacao": "2026-09-03"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-rh-planejamento-sucessao.html",
+    "titulo": "Planejamento de Sucessão: A Blindagem do C-Suite",
+    "descricao": "Descubra como um planejamento de sucessão robusto protege o valor da empresa. Guia para RH e Boards sobre mapeamento de talentos e continuidade de liderança.",
+    "data_publicacao": "2026-09-03"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-follow-up-executivo.html",
+    "titulo": "O Follow-up Executivo: Estratégia",
+    "descricao": "Aprenda a fazer o follow-up executivo após entrevistas de diretoria sem parecer desesperado. Use o acompanhamento estratégico para aumentar seu Valuation de mercado.",
+    "data_publicacao": "2026-09-03"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-curriculo-perfeito-nao-garante-bom-gestor.html",
+    "titulo": "Por que o currículo perfeito nem sempre garante um bom gestor?",
+    "descricao": "Você já contratou um executivo brilhante no papel que falhou na operação? Entenda como headhunters avaliam a liderança real além do currículo perfeito.",
+    "data_publicacao": "2026-07-25"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-elas-no-radar-vol-5-maio.html",
+    "titulo": "Vol 5 Maio: Da Base ao Bilhão e a Governança Lupo",
+    "descricao": "Elas no Radar Vol 5 Maio. Como a liderança feminina levou o Sabin a R$ 2 Bilhões e a maturidade de governança na transição de CEO da Lupo.",
+    "data_publicacao": "2026-05-14"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-elas-no-radar-vol-4-maio2026.html",
+    "titulo": "Vol 4 Maio: O Manual de Contratação C-Level",
+    "descricao": "A meta de 50% de mulheres na liderança até 2030 defendida por Luiza Trajano. O guia definitivo de Executive Search para contratar na média e alta liderança.",
+    "data_publicacao": "2026-05-11"
+  },
+  {
+    "id_colunista": "ana-paula-marcal-fortunato",
+    "url": "artigo-elas-no-radar-vol-1-maio.html",
+    "titulo": "Elas no Radar Volume 1 Maio",
+    "descricao": "Elas no Radar Vol 1 Maio: O relatório LinkedIn 2026 e o marco de 50% de liderança feminina do GPA. Saiba o que o C-Level espera agora.",
+    "data_publicacao": "2026-05-07"
+  }
 ]
