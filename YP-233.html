@@ -6,25 +6,46 @@
     <title>YP-233 - Perfil Executivo | Youp</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --dourado: #c5a059; --verde: #5c8e82; --preto: #0a0a0a; --cinza: #141414; --texto: #fdfdfd; --texto-mute: #a0a0a0; }
+        :root { --dourado: #805C26; --verde: #76541F; --preto: #F8F5EF; --cinza: #EFE6D6; --texto: #151515; --texto-mute: #544A3B; }
         body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--preto); color: var(--texto); line-height: 1.6; }
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 50px; border-bottom: 1px solid #E2D7C3; }
         .brand-logo { color: var(--dourado); text-decoration: none; font-weight: 800; letter-spacing: 5px; font-size: 16px; }
         .nav-right { display: flex; align-items: center; gap: 20px; }
         .btn-voltar { color: var(--texto-mute); text-decoration: none; font-size: 11px; text-transform: uppercase; font-weight: 600; }
         .profile-container { max-width: 900px; margin: 50px auto; padding: 0 30px 100px; }
-        .header-confidential { border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 30px; margin-bottom: 40px; }
-        .id-badge { display: inline-block; color: var(--dourado); font-size: 12px; font-weight: 800; letter-spacing: 2px; background: rgba(197,160,89,0.1); padding: 6px 15px; border-radius: 4px; margin-bottom: 20px; }
-        .perfil-title { font-size: 42px; font-weight: 700; margin: 0 0 10px 0; color: #fff; line-height: 1.2; letter-spacing: -1px; }
+        .header-confidential { border-bottom: 1px solid #E2D7C3; padding-bottom: 30px; margin-bottom: 40px; }
+        .id-badge { display: inline-block; color: var(--dourado); font-size: 12px; font-weight: 800; letter-spacing: 2px; background: rgba(197,160,90,0.1); padding: 6px 15px; border-radius: 4px; margin-bottom: 20px; }
+        .perfil-title { font-size: 42px; font-weight: 700; margin: 0 0 10px 0; color: #151515; line-height: 1.2; letter-spacing: -1px; }
         .perfil-cargo { font-size: 16px; color: var(--texto-mute); margin-bottom: 25px; }
-        .action-box { margin-top: 60px; padding: 40px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; text-align: center; }
-        .btn-contato { display: inline-block; padding: 15px 35px; background: var(--verde); color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 12px; text-transform: uppercase; margin-top: 15px;}
+        .action-box { margin-top: 60px; padding: 40px; background: #FFFDF8; border: 1px solid #E2D7C3; border-radius: 8px; text-align: center; }
+        .btn-contato { display: inline-block; padding: 15px 35px; background: #76541F; color: #FFFDF8; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 12px; text-transform: uppercase; margin-top: 15px;}
         
         /* Ajustes do Google Tradutor para harmonizar com o layout */
         .goog-te-gadget { font-family: 'Montserrat', sans-serif !important; }
-        .goog-te-gadget-simple { background-color: var(--cinza) !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 4px !important; padding: 4px !important; }
+        .goog-te-gadget-simple { background-color: var(--cinza) !important; border: 1px solid #D8C9AD !important; border-radius: 4px !important; padding: 4px !important; }
         .goog-te-gadget-simple span { color: var(--texto-mute) !important; }
-    </style>
+    
+        /* Identidade clara YOUP: marfim, preto e dourado. */
+        :root { color-scheme: light; --youp-gold: #C5A05A; --youp-bronze: #76541F; }
+        a:focus-visible { outline: 2px solid var(--youp-bronze); outline-offset: 4px; }
+        .brand-logo, .id-badge, .read-more { color: var(--youp-bronze); }
+        .hero h1 { color: #151515; }
+        .hero { border-bottom-color: var(--youp-gold); }
+        .action-box { border-top: 2px solid var(--youp-gold); }
+        @media (prefers-reduced-motion: reduce) { .card, .read-more { transition: none; } .card:hover, .card:hover .read-more { transform: none; } }
+
+        @media (max-width: 680px) {
+          .navbar { padding: 16px 18px; flex-wrap: wrap; gap: 12px; }
+          .nav-right { gap: 10px; flex-wrap: wrap; }
+          .profile-container { margin: 32px auto; padding: 0 19px 50px; }
+          .perfil-title { font-size: clamp(27px, 8vw, 40px); }
+          .profile-container [style*="1.8fr 1.2fr"], .profile-container [style*="1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+          .profile-container [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+          .profile-container [style*="font-size: 48px"] { font-size: clamp(19px, 6vw, 30px) !important; overflow-wrap: anywhere; }
+          .action-box { padding: 22px 16px; }
+          .btn-contato { box-sizing: border-box; max-width: 100%; padding: 14px; }
+        }
+</style>
 </head>
 <body>
 
@@ -43,34 +64,34 @@
             <div class="perfil-cargo">Liderança Comercial e de Categorias | Mais de 18 anos de trajetória profissional</div>
         </div>
         
-        <div style="font-family: 'Montserrat', sans-serif; color: #eeeeee; line-height: 1.6;">
+        <div style="font-family: 'Montserrat', sans-serif; color: #151515; line-height: 1.6;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 40px;">
-                <div style="background: rgba(92, 142, 130, 0.08); padding: 20px; border-radius: 10px; border-top: 3px solid #5c8e82;">
-                    <div style="color: #5c8e82; font-size: 20px; margin-bottom: 10px;">✦</div>
-                    <h4 style="margin: 0 0 5px 0; color: #5c8e82; font-size: 14px; text-transform: uppercase;">Rentabilidade de categorias</h4>
-                    <p style="margin: 0; font-size: 12px; color: #aaa;">Combina sortimento, preços e abastecimento para melhorar a margem.</p>
+                <div style="background: #F3EADB; padding: 20px; border-radius: 10px; border-top: 3px solid #76541F;">
+                    <div style="color: #76541F; font-size: 20px; margin-bottom: 10px;">✦</div>
+                    <h4 style="margin: 0 0 5px 0; color: #76541F; font-size: 14px; text-transform: uppercase;">Rentabilidade de categorias</h4>
+                    <p style="margin: 0; font-size: 12px; color: #544A3B;">Combina sortimento, preços e abastecimento para melhorar a margem.</p>
                 </div>
-                <div style="background: rgba(92, 142, 130, 0.08); padding: 20px; border-radius: 10px; border-top: 3px solid #5c8e82;">
-                    <div style="color: #5c8e82; font-size: 20px; margin-bottom: 10px;">◓</div>
-                    <h4 style="margin: 0 0 5px 0; color: #5c8e82; font-size: 14px; text-transform: uppercase;">Sourcing estratégico</h4>
-                    <p style="margin: 0; font-size: 12px; color: #aaa;">Amplia alternativas de fornecimento e negocia contratos com foco no custo total.</p>
+                <div style="background: #F3EADB; padding: 20px; border-radius: 10px; border-top: 3px solid #76541F;">
+                    <div style="color: #76541F; font-size: 20px; margin-bottom: 10px;">◓</div>
+                    <h4 style="margin: 0 0 5px 0; color: #76541F; font-size: 14px; text-transform: uppercase;">Sourcing estratégico</h4>
+                    <p style="margin: 0; font-size: 12px; color: #544A3B;">Amplia alternativas de fornecimento e negocia contratos com foco no custo total.</p>
                 </div>
-                <div style="background: rgba(92, 142, 130, 0.08); padding: 20px; border-radius: 10px; border-top: 3px solid #5c8e82;">
-                    <div style="color: #5c8e82; font-size: 20px; margin-bottom: 10px;">►</div>
-                    <h4 style="margin: 0 0 5px 0; color: #5c8e82; font-size: 14px; text-transform: uppercase;">Canais integrados</h4>
-                    <p style="margin: 0; font-size: 12px; color: #aaa;">Conecta a estratégia comercial de lojas, e-commerce e marketplace.</p>
+                <div style="background: #F3EADB; padding: 20px; border-radius: 10px; border-top: 3px solid #76541F;">
+                    <div style="color: #76541F; font-size: 20px; margin-bottom: 10px;">►</div>
+                    <h4 style="margin: 0 0 5px 0; color: #76541F; font-size: 14px; text-transform: uppercase;">Canais integrados</h4>
+                    <p style="margin: 0; font-size: 12px; color: #544A3B;">Conecta a estratégia comercial de lojas, e-commerce e marketplace.</p>
                 </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 40px; margin-bottom: 40px;">
                 <div>
-                    <h3 style="color: #fff; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 10px;">Perfil Executivo</h3>
-                    <p style="font-size: 14px; color: #ccc; text-align: justify;">Construiu carreira em varejo, atacado e indústria de materiais para construção, passando de operações de loja e importação à liderança de categorias, sourcing e novos negócios. Em diferentes formatos de operação, atuou com portfólio, negociação, rentabilidade e disponibilidade de produtos.</p>
-                    <p style="font-size: 14px; color: #ccc; text-align: justify;">Trabalha a categoria da compra à venda: revisa fornecedores, parâmetros de estoque, preços e sortimento conforme a demanda. A experiência inclui regionalização do fornecimento, negociação direta com a indústria e coordenação de estratégias entre equipes comerciais e de abastecimento.</p>
+                    <h3 style="color: #151515; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #DED2BC; padding-bottom: 10px;">Perfil Executivo</h3>
+                    <p style="font-size: 14px; color: #3E372E; text-align: justify;">Construiu carreira em varejo, atacado e indústria de materiais para construção, passando de operações de loja e importação à liderança de categorias, sourcing e novos negócios. Em diferentes formatos de operação, atuou com portfólio, negociação, rentabilidade e disponibilidade de produtos.</p>
+                    <p style="font-size: 14px; color: #3E372E; text-align: justify;">Trabalha a categoria da compra à venda: revisa fornecedores, parâmetros de estoque, preços e sortimento conforme a demanda. A experiência inclui regionalização do fornecimento, negociação direta com a indústria e coordenação de estratégias entre equipes comerciais e de abastecimento.</p>
                 </div>
-                <div style="background: rgba(255, 255, 255, 0.03); padding: 25px; border-radius: 10px; border: 1px solid rgba(197, 160, 89, 0.2);">
-                    <h3 style="color: #c5a059; font-size: 16px; text-transform: uppercase; margin-top: 0; margin-bottom: 15px;">Competências-Chave</h3>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #bbb; line-height: 1.8;">
+                <div style="background: #FFFDF8; padding: 25px; border-radius: 10px; border: 1px solid rgba(197,160,90,0.2);">
+                    <h3 style="color: #805C26; font-size: 16px; text-transform: uppercase; margin-top: 0; margin-bottom: 15px;">Competências-Chave</h3>
+                    <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #4E4538; line-height: 1.8;">
                         <li>Estratégia e gestão de categorias</li>
                         <li>Sourcing e negociação com fornecedores</li>
                         <li>Gestão de P&amp;L e margem</li>
@@ -83,53 +104,53 @@
 
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 20px; margin-bottom: 50px;">
                 <div>
-                    <div style="font-size: 48px; font-weight: 800; color: #c5a059; line-height: 1;">100+</div>
-                    <div style="font-size: 11px; text-transform: uppercase; color: #888; margin-top: 5px;">Fornecedores em uma categoria sob gestão</div>
+                    <div style="font-size: 48px; font-weight: 800; color: #805C26; line-height: 1;">100+</div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: #625748; margin-top: 5px;">Fornecedores em uma categoria sob gestão</div>
                 </div>
                 <div>
-                    <div style="font-size: 48px; font-weight: 800; color: #c5a059; line-height: 1;">&gt;10%</div>
-                    <div style="font-size: 11px; text-transform: uppercase; color: #888; margin-top: 5px;">Redução de custos em projeto de fornecimento regional</div>
+                    <div style="font-size: 48px; font-weight: 800; color: #805C26; line-height: 1;">&gt;10%</div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: #625748; margin-top: 5px;">Redução de custos em projeto de fornecimento regional</div>
                 </div>
                 <div>
-                    <div style="font-size: 48px; font-weight: 800; color: #c5a059; line-height: 1;">&gt;20 p.p.</div>
-                    <div style="font-size: 11px; text-transform: uppercase; color: #888; margin-top: 5px;">Queda de ruptura no mesmo projeto regional</div>
+                    <div style="font-size: 48px; font-weight: 800; color: #805C26; line-height: 1;">&gt;20 p.p.</div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: #625748; margin-top: 5px;">Queda de ruptura no mesmo projeto regional</div>
                 </div>
             </div>
 
-            <h3 style="color: #fff; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 25px;">Conquistas e Impacto Operacional</h3>
+            <h3 style="color: #151515; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #DED2BC; padding-bottom: 10px; margin-bottom: 25px;">Conquistas e Impacto Operacional</h3>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;">
-                <div style="border-left: 2px solid #c5a059; padding-left: 15px;">
-                    <h4 style="margin: 0 0 5px 0; color: #c5a059; font-size: 15px;">Fornecimento regional</h4>
-                    <p style="margin: 0; font-size: 13px; color: #aaa;">Em parceria com Supply Chain, regionalizou fornecedores e revisou o abastecimento, com ganhos em custo, disponibilidade e nível de entrega.</p>
+                <div style="border-left: 2px solid #805C26; padding-left: 15px;">
+                    <h4 style="margin: 0 0 5px 0; color: #805C26; font-size: 15px;">Fornecimento regional</h4>
+                    <p style="margin: 0; font-size: 13px; color: #544A3B;">Em parceria com Supply Chain, regionalizou fornecedores e revisou o abastecimento, com ganhos em custo, disponibilidade e nível de entrega.</p>
                 </div>
-                <div style="border-left: 2px solid #c5a059; padding-left: 15px;">
-                    <h4 style="margin: 0 0 5px 0; color: #c5a059; font-size: 15px;">Renegociação de contratos</h4>
-                    <p style="margin: 0; font-size: 13px; color: #aaa;">Ampliou a base de fornecedores em operação industrial e renegociou contratos existentes, com melhora reportada de margem.</p>
+                <div style="border-left: 2px solid #805C26; padding-left: 15px;">
+                    <h4 style="margin: 0 0 5px 0; color: #805C26; font-size: 15px;">Renegociação de contratos</h4>
+                    <p style="margin: 0; font-size: 13px; color: #544A3B;">Ampliou a base de fornecedores em operação industrial e renegociou contratos existentes, com melhora reportada de margem.</p>
                 </div>
-                <div style="border-left: 2px solid #c5a059; padding-left: 15px;">
-                    <h4 style="margin: 0 0 5px 0; color: #c5a059; font-size: 15px;">Compra direta da indústria</h4>
-                    <p style="margin: 0; font-size: 13px; color: #aaa;">Ampliou a negociação direta de itens prioritários em uma operação multicanal, reduzindo a dependência de intermediários.</p>
+                <div style="border-left: 2px solid #805C26; padding-left: 15px;">
+                    <h4 style="margin: 0 0 5px 0; color: #805C26; font-size: 15px;">Compra direta da indústria</h4>
+                    <p style="margin: 0; font-size: 13px; color: #544A3B;">Ampliou a negociação direta de itens prioritários em uma operação multicanal, reduzindo a dependência de intermediários.</p>
                 </div>
-                <div style="border-left: 2px solid #c5a059; padding-left: 15px;">
-                    <h4 style="margin: 0 0 5px 0; color: #c5a059; font-size: 15px;">Rentabilidade em varejo</h4>
-                    <p style="margin: 0; font-size: 13px; color: #aaa;">Combinou compra direta, revisão de preços de serviços e melhorias de armazenagem para elevar a rentabilidade de uma categoria.</p>
+                <div style="border-left: 2px solid #805C26; padding-left: 15px;">
+                    <h4 style="margin: 0 0 5px 0; color: #805C26; font-size: 15px;">Rentabilidade em varejo</h4>
+                    <p style="margin: 0; font-size: 13px; color: #544A3B;">Combinou compra direta, revisão de preços de serviços e melhorias de armazenagem para elevar a rentabilidade de uma categoria.</p>
                 </div>
             </div>
 
-            <div style="margin-bottom: 40px; padding: 20px; background: rgba(255, 255, 255, 0.03); border-radius: 10px;">
-                <h3 style="color: #fff; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Background Acadêmico</h3>
+            <div style="margin-bottom: 40px; padding: 20px; background: #FFFDF8; border-radius: 10px;">
+                <h3 style="color: #151515; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #DED2BC; padding-bottom: 10px; margin-bottom: 20px;">Background Acadêmico</h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-                    <div><div style="color: #5c8e82; font-weight: 600; font-size: 14px;">MBA em Gestão Estratégica de Negócios</div><div style="color: #ccc; font-size: 13px;">Instituição omitida nesta versão</div></div>
-<div><div style="color: #5c8e82; font-weight: 600; font-size: 14px;">Bacharelado em Relações Internacionais</div><div style="color: #ccc; font-size: 13px;">Instituição omitida nesta versão</div></div>
+                    <div><div style="color: #76541F; font-weight: 600; font-size: 14px;">MBA em Gestão Estratégica de Negócios</div><div style="color: #3E372E; font-size: 13px;">Instituição omitida nesta versão</div></div>
+<div><div style="color: #76541F; font-weight: 600; font-size: 14px;">Bacharelado em Relações Internacionais</div><div style="color: #3E372E; font-size: 13px;">Instituição omitida nesta versão</div></div>
                     </div>
             </div>
             
-            <p style="font-size: 13px; color: #888;"><strong>EMPRESAS QUE JÁ ATUOU:</strong> Indústria e varejo de materiais de construção; atacado e comércio multicanal.</p>
+            <p style="font-size: 13px; color: #625748;"><strong>EMPRESAS QUE JÁ ATUOU:</strong> Indústria e varejo de materiais de construção; atacado e comércio multicanal.</p>
         </div>
         
         <div class="action-box">
-            <h3 style="color: #fff; margin-top:0;">Interesse no Executivo?</h3>
-            <p style="color: #888; font-size: 14px;">Entre em contato com nossa equipe para agendar uma entrevista.</p>
+            <h3 style="color: #151515; margin-top:0;">Interesse no Executivo?</h3>
+            <p style="color: #625748; font-size: 14px;">Entre em contato com nossa equipe para agendar uma entrevista.</p>
             <a href="https://wa.me/5512991322333?text=Ol%C3%A1%20Ana%2C%20tenho%20interesse%20no%20perfil%20YP-233" target="_blank" rel="noopener noreferrer" class="btn-contato">
                 Solicitar Apresentação via WhatsApp
             </a>
