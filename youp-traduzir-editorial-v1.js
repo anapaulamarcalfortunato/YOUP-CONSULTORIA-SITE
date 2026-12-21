@@ -1,8 +1,8 @@
 /* Tradutor editorial YOUP: reutiliza o seletor do Google, sem instâncias duplicadas. */
 (() => {
   'use strict';
-  if (!/^\/(?:materia|coluna)-[^/]+\.html$/i.test(location.pathname)) return;
-  const menu = document.querySelector('#header-global .youp-editorial-lang');
+  if (!/^\/(?:materia|coluna|artigo)-[^/]+\.html$/i.test(location.pathname)) return;
+  const menu = document.querySelector(':is(#header-global,.youp-editorial-shell) .youp-editorial-lang');
   const wrapper = document.getElementById('youp-editorial-google');
   const widget = document.getElementById('google_translate_element');
   if (!menu || !wrapper || !widget || wrapper.dataset.initialized) return;

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -55,6 +56,22 @@ def main():
     actual = {x.relative_to(out).as_posix() for x in out.rglob("*") if x.is_file()}
     assert actual == set(public) | {"rss.xml"}
     assert (out/"CNAME").read_text(encoding="utf-8").strip() == "www.youpconsultoria.com"
+    # Editorial templates inherit the approved menu through the index header.
+    # Report exceptions without interrupting time-sensitive publishing.
+    editorial_without_translation = []
+    for name in public:
+        if not re.fullmatch(r"(?:materia|coluna|artigo)-[^/]+\.html", name):
+            continue
+        page = (out / name).read_text(encoding="utf-8", errors="replace")
+        if re.search(r"""http-equiv\s*=\s*["']refresh["']""", page, re.I):
+            continue
+        if ('youp-editorial-lang notranslate' not in page and
+                not ('nav.outerHTML' in page and 'header-global' in page
+                     and 'googleTranslateElementInit' in page)):
+            editorial_without_translation.append(name)
+    if editorial_without_translation:
+        print("::warning::Páginas fora do cabeçalho padrão de tradução: "
+              + ", ".join(editorial_without_translation))
     print(json.dumps({"preserved_files":len(public),"total_files":len(actual),"rss_items":len(tree.findall("channel/item")),"rss_sha256":digest(out/"rss.xml")}, sort_keys=True))
 if __name__ == "__main__":
     main()
