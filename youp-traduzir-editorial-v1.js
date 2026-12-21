@@ -25,8 +25,20 @@
   const observer = new MutationObserver(verify);
   observer.observe(widget, {childList:true, subtree:true});
   timer = setTimeout(problem, 10000);
-  if (!verify() && window.google?.translate?.TranslateElement) {
-    new google.translate.TranslateElement({pageLanguage:'pt', includedLanguages:'en,es,fr,de,it', autoDisplay:false}, widget.id);
+  const init = () => {
+    if (verify() || !window.google?.translate?.TranslateElement) return;
+    try {
+      new google.translate.TranslateElement({pageLanguage:'pt', includedLanguages:'en,es,fr,de,it', autoDisplay:false}, widget.id);
+    } catch { problem(); }
+  };
+  init();
+  if (!verify()) {
+    window.youpEditorialGoogleInit = init;
+    const loader = document.createElement('script');
+    loader.src = 'https://translate.google.com/translate_a/element.js?cb=youpEditorialGoogleInit';
+    loader.async = true;
+    loader.onerror = problem;
+    document.head.append(loader);
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.open) { menu.open=false; menu.querySelector('summary').focus(); }
