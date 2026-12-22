@@ -298,6 +298,8 @@
             .site-footer { padding: 50px 20px 50px; }
         }
     </style>
+    <link rel="stylesheet" href="assets/youp-video-carousel.css?v=1">
+    <script defer src="assets/youp-video-carousel.js?v=1"></script>
 </head>
 <body>
 
@@ -531,6 +533,25 @@ html:has(head :is(link[rel="canonical"]:is([href*="/materia-"],[href*="/coluna-"
             <div class="espaco-tres-grid" id="espacoTresGrid"></div>
         </section>
         
+        <!-- YOUP EM VÍDEO — últimos três vídeos públicos do canal -->
+        <section class="youp-video-section" id="youpVideosWrapper" aria-labelledby="youpVideoTitle" hidden>
+            <div class="youp-video-head">
+                <div>
+                    <div class="youp-video-kicker">HISTÓRIAS DE EXECUTIVOS</div>
+                    <h3 id="youpVideoTitle">YOUP em vídeo</h3>
+                    <p>Decisões de carreira e liderança, em histórias que fazem pensar.</p>
+                </div>
+                <a class="youp-video-subscribe" href="https://www.youtube.com/@youpconsultoria?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e52d27"/><path fill="white" d="M11 5l8 5-8 5z"/></svg>Inscreva-se no canal</a>
+            </div>
+            <div class="youp-video-track" id="youpVideoTrack" role="region" aria-label="Carrossel dos três vídeos mais recentes" tabindex="0"></div>
+            <div class="youp-video-foot"><span>Assista aqui mesmo ou explore o canal no YouTube.</span><div class="youp-video-controls"><button type="button" id="youpVideoPrev" aria-label="Vídeo anterior" disabled>❮</button><button type="button" id="youpVideoNext" aria-label="Próximo vídeo" disabled>❯</button></div></div>
+        </section>
+        <dialog class="youp-video-dialog" id="youpVideoDialog" aria-labelledby="youpVideoDialogTitle">
+            <div class="youp-video-dialog-head"><h3 id="youpVideoDialogTitle"></h3><button type="button" class="youp-video-close" aria-label="Fechar vídeo">×</button></div>
+            <div id="youpVideoPlayer"></div>
+            <p class="youp-video-watch"><a id="youpVideoWatch" target="_blank" rel="noopener noreferrer">Assistir diretamente no YouTube</a></p>
+        </dialog>
+
         <!-- SEÇÃO AS MAIS LIDAS DA SEMANA (AUTOMÁTICA VIA GA4) -->
         <section class="espaco-tres-section" id="maisLidasWrapper">
             <h3 class="section-title">🔥 As Mais Lidas </h3>
