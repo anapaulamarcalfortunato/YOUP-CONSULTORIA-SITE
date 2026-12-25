@@ -31,7 +31,7 @@
 <script>/* YOUP Raio-X V3 bridge: site is static; relay has no CRM access. */
 window.YOUP_RX=(function(){
  const ENDPOINT='https://script.google.com/macros/s/AKfycbzR-zEEadV76L2WuyDXY0INHwi8fffQPnIrbtbzLO5UZuEfrbs2VHblH_frJh936pIJ/exec'; // replace only after deployment+tests; fail closed
- const validEndpoint=/^https:\/\/script\.google\.com\/(?:a\/macros\/youpconsultoria\.com\/)?s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT);
+ const validEndpoint=/^https:\/\/script\.google\.com\/(?:macros\/|a\/macros\/youpconsultoria\.com\/)s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT);
  function trustedOrigin(o){try{const u=new URL(o);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname));}catch(e){return false;}}
  function send(action,payload){
   if(!validEndpoint)return Promise.reject(Error('PAUSED'));
