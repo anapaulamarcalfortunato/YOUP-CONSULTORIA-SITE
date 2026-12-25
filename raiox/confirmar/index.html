@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action https://script.google.com https://*.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'"><title>Confirmar e-mail | YOUP</title><style>body{background:#F8F5EF;color:#151515;font:16px system-ui,sans-serif;margin:0;padding:6vw}main{max-width:520px;margin:10vh auto;background:white;border-top:5px solid #C5A059;padding:2rem;border-radius:8px}button{background:#151515;color:#fff;padding:14px 20px;border:0;border-radius:5px;font:inherit;cursor:pointer}a{color:#151515}p{line-height:1.5}.brand{color:#151515;font-weight:800;letter-spacing:.15em}.gold{color:#9c792f;font-size:12px;letter-spacing:.12em}</style><main><div class="brand">YOUP <span class="gold">CONSULTORIA</span></div><h1>Confirme seu e-mail</h1><p>Confirme o recebimento solicitado da leitura do Raio-X. Nenhum contato comercial será feito sem sua autorização.</p><button id="confirm">Confirmar e-mail</button><p id="status" role="status" aria-live="polite"></p><a href="/raiox/">Voltar ao Raio-X</a></main><script>/* YOUP Raio-X V3 bridge: site is static; relay has no CRM access. */
+window.YOUP_RX=(function(){
+ const ENDPOINT='https://script.google.com/macros/s/AKfycbzR-zEEadV76L2WuyDXY0INHwi8fffQPnIrbtbzLO5UZuEfrbs2VHblH_frJh936pIJ/exec'; // replace only after deployment+tests; fail closed
+ const validEndpoint=/^https:\/\/script\.google\.com\/(?:a\/macros\/youpconsultoria\.com\/)?s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT);
+ function trustedOrigin(o){try{const u=new URL(o);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname));}catch(e){return false;}}
+ function send(action,payload){
+  if(!validEndpoint)return Promise.reject(Error('PAUSED'));
+  return new Promise((resolve,reject)=>{
+   const nonce=crypto.randomUUID(),frame=document.createElement('iframe'),form=document.createElement('form');
+   frame.name='rx_'+nonce;frame.hidden=true;frame.title='Confirmação segura';form.method='POST';form.action=ENDPOINT;form.target=frame.name;form.hidden=true;
+   const fields={action,nonce,...payload};for(const [key,value] of Object.entries(fields)){const input=document.createElement('input');input.type='hidden';input.name=key;input.value=String(value);form.append(input);}
+   let finished=false;
+   const cleanup=()=>{clearTimeout(timer);window.removeEventListener('message',onMessage);form.remove();frame.remove();};
+   const onMessage=e=>{if(!trustedOrigin(e.origin)||!e.data||e.data.type!=='YOUP_RX_STATUS_V1'||e.data.nonce!==nonce||finished)return;finished=true;cleanup();resolve(e.data.status);};
+   const timer=setTimeout(()=>{if(!finished){finished=true;cleanup();reject(Error('TIMEOUT'));}},20000);
+   window.addEventListener('message',onMessage);document.body.append(frame,form);form.submit();
+  });
+ }
+ return {send,enabled:validEndpoint};
+})();
+
+(function(){const q=new URLSearchParams(location.hash.slice(1)),id=q.get("id"),proof=q.get("proof"),b=document.getElementById("confirm"),s=document.getElementById("status");history.replaceState(null,"",location.pathname);if(!id||!proof||!YOUP_RX.enabled){b.disabled=true;s.textContent="Esta confirmação está indisponível. Volte ao Raio-X.";return;}b.onclick=async()=>{b.disabled=true;s.textContent="Confirmando…";try{const r=await YOUP_RX.send("confirm",{id,proof});if(r==="CONFIRMED_PENDING_DELIVERY"||r==="ALREADY_CONFIRMED"){s.textContent="E-mail confirmado. A cópia solicitada será encaminhada após o processamento.";}else{s.textContent="Não foi possível confirmar. O link pode ter expirado.";}}catch(e){b.disabled=false;s.textContent="Não recebemos a confirmação. Tente mais tarde.";}}})();</script></html>
