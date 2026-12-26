@@ -351,7 +351,7 @@
 
         <!-- BOX DA ANA PAULA (DINÂMICO VIA JSON) -->
         <div class="author-box" id="author-box-anapaula">
-            <img id="author-img" src="" alt="Ana Paula Marçal Fortunato">
+            <img id="author-img" src="https://www.youpconsultoria.com/assets/ana-paula-fortunato-social-2026-12-26.jpg" alt="Ana Paula Marçal Fortunato">
             <div class="author-info">
                 <h4 id="author-nome">Ana Paula Marçal Fortunato</h4>
                 <p id="author-bio">Carregando dados da autora...</p>
@@ -432,13 +432,13 @@
         fetch('autor-anapaula.json')
             .then(res => res.json())
             .then(data => {
-                document.getElementById('author-img').src = data.foto;
+                document.getElementById('author-img').src = "https://www.youpconsultoria.com/assets/ana-paula-fortunato-social-2026-12-26.jpg";
                 document.getElementById('author-nome').innerText = data.nome;
                 document.getElementById('author-bio').innerText = data.bio;
                 document.getElementById('author-linkedin').href = data.linkedin;
             })
             .catch(err => {
-                document.getElementById('author-img').src = "https://res.cloudinary.com/zjtawxeg/image/upload/f_auto,q_auto/v1789687303/smhwdbqeqxexmtwicoch.jpg";
+                document.getElementById('author-img').src = "https://www.youpconsultoria.com/assets/ana-paula-fortunato-social-2026-12-26.jpg";
                 document.getElementById('author-bio').innerText = "Especialista em Executive Search, atração de C-Level e estruturação de posições estratégicas de liderança. Com mais de 50 posições conduzidas com sucesso, possui taxa de retenção de 89% e é criadora da Metodologia S.T.A.R.E. para avaliação e posicionamento executivo.";
                 document.getElementById('author-linkedin').href = "https://www.linkedin.com/in/anapaulamarcalfortunato/";
             });
