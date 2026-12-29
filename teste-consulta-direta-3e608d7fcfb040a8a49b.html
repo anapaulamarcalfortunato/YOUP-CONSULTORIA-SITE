@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>LAB YOUP - verificação de transporte</title>
+<!-- PRIVATE CANDIDATE: only new route after approval. Probe has no token, no data.
+Google possible frame hosts allowed FOR DISCOVERY ONLY. Subsequent front strict exact. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action https://script.google.com https://*.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com; connect-src 'none'; base-uri 'none'; object-src 'none'"></head>
+<body style="font:16px system-ui;background:#F8F5EF;color:#151515;padding:24px"><h1>LAB de transporte YOUP</h1><p>Teste sem dados, sem token de lead e sem alterações. Somente ping fictício ao endpoint de laboratório previamente autorizado.</p><button type="button" id="run">Verificar transporte</button><output id="result" style="display:block;white-space:pre-wrap;margin-top:20px"></output>
+<script>
+'use strict';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxQiRzcqrGc9rPPaNkDxVMyOCDTFsDNBx4nSLgUnMqcolyNJdRAnt2MOY1Qy08ubd1BZw/exec';
+const out=document.getElementById('result'), button=document.getElementById('run');
+button.onclick=()=>{
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT)){out.textContent='Laboratório ainda não configurado.';return;}
+ button.disabled=true;const nonce=crypto.randomUUID(),frame=document.createElement('iframe'),form=document.createElement('form');frame.name='probe_'+nonce;frame.hidden=true;frame.title='Teste fictício';
+ form.action=ENDPOINT;form.method='POST';form.target=frame.name;form.hidden=true;
+ for(const [k,v] of Object.entries({action:'ping',nonce})){let el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);}
+ let done=false;
+ const finish=s=>{if(done)return;done=true;clearTimeout(timer);removeEventListener('message',onMessage);form.remove();frame.remove();out.textContent=s;button.disabled=false;};
+ const onMessage=e=>{
+  if(e.data?.type!=='YOUP_BOOKING_V1'||e.data.action!=='ping'||e.data.nonce!==nonce||e.data.result?.state!=='LAB_PONG'||e.data.result.lab!==true)return;
+  let u;try{u=new URL(e.origin)}catch{return;}
+  if(u.protocol!=='https:'||!(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname)))return;
+  let source=e.source,ancestry=false;
+  try{for(let i=0;i<4&&source&&source!==window;i++){if(source===frame.contentWindow){ancestry=true;break;}const p=source.parent;if(p===source)break;source=p;}}catch{}
+  finish('LAB_PONG: recebido.\nOrigem observada: '+e.origin+'\nOrigem pertence à árvore do iframe: '+(ancestry?'SIM':'NÃO — NÃO LIBERAR'));
+ };
+ const timer=setTimeout(()=>finish('Sem retorno validado. Não liberar.'),20000);
+ addEventListener('message',onMessage);document.body.append(frame,form);form.submit();
+};
+</script></body></html>
