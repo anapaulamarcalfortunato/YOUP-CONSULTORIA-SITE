@@ -122,6 +122,18 @@ p { margin-bottom: 28px; color: var(--texto-corpo); text-align: left; font-size:
 .footer-bottom { max-width: 1400px; margin: 50px auto 0; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; font-size: 12px; color: #666; letter-spacing: 1px; }
 @media (max-width: 1100px) { .sticky-ad, .social-share-fixed { display: none; } .ultimas-colunas-grid { grid-template-columns: repeat(2, 1fr); } .footer-nav { justify-content: flex-start; gap: 40px;} }
 @media (max-width: 768px) { .article-nav { flex-direction: column; gap: 10px; padding: 10px 20px; height: auto; } .nav-actions { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap;} .btn-action { font-size: 9px; padding: 6px 10px; letter-spacing: 0; } #google_translate_element select { font-size: 9px; padding: 6px 10px; letter-spacing: 0; } .editorial-nav-wrapper { padding: 0 15px; } .editorial-nav { flex-direction: column; gap: 15px; padding: 15px 0; align-items: flex-start;} .filter-container { flex-wrap: wrap; gap: 10px; padding-bottom: 5px;} .article-main { padding: 40px 25px; margin-top: -60px; } h1 { font-size: 28px; } h2 { font-size: 21px; } .ultimas-colunas-grid { grid-template-columns: 1fr; } .footer-content { flex-direction: column; gap: 40px;} .footer-nav { flex-direction: column; gap: 30px;} .site-footer { padding: 50px 20px 100px; } .sticky-bottom-wrapper { max-width: 100%; } }
+
+/* BOX DA AUTORA — modelo editorial YOUP */
+.author-box { display: flex; align-items: flex-start; gap: 25px; background-color: var(--bg-destaque); border: 1px solid var(--borda-suave); padding: 40px; border-radius: 6px; margin-top: 80px; border-left: 4px solid var(--verde-youp); }
+.author-box img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--dourado); flex-shrink: 0; }
+.author-info h4 { margin: 0 0 6px 0; color: var(--texto-titulo); font-size: 20px; font-weight: 700; }
+.author-info p { font-size: 14px; margin-bottom: 15px; color: #555; line-height: 1.7; text-align: justify; }
+.btn-linkedin { display: inline-block; background-color: #0077b5; color: #fff; padding: 10px 20px; text-decoration: none; font-size: 12px; font-weight: 700; border-radius: 4px; text-transform: uppercase; transition: background 0.3s; margin-top: 15px;}
+.btn-linkedin:hover { background-color: #005582; }
+@media (max-width: 768px) {
+.author-box { flex-direction: column; text-align: center; align-items: center; }
+.author-box img { margin: 0 auto; }
+}
 </style>
 <!-- YOUP-EDITORIAL YE-16119B6F-573 V1 -->
 </head>
@@ -227,6 +239,16 @@ p { margin-bottom: 28px; color: var(--texto-corpo); text-align: left; font-size:
 <p style="text-align:justify;line-height:1.75;margin:0 0 1.25em;overflow-wrap:break-word">Psicóloga Organizacional e do Trabalho, Consultora de RH e Mentora de Líderes.</p>
 <a href="https://www.youpconsultoria.com/index.html" style="display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: 40px; padding: 15px; background: transparent; border: 1px solid var(--verde-youp); color: var(--verde-youp); text-transform: uppercase; font-weight: 800; letter-spacing: 2px; text-decoration: none; border-radius: 4px; transition: 0.3s; box-sizing: border-box;" onmouseover="this.style.background='var(--verde-youp)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='var(--verde-youp)';">← Voltar para a Página Inicial</a>
 </article>
+
+<!-- BOX DA AUTORA ESTÁTICO -->
+<div class="author-box">
+<img src="https://lh3.googleusercontent.com/d/1ezglLJswi9hAeBqGMpv4YOEH_SNTCF_q" alt="Milena Mendonça" loading="lazy" width="120" height="120">
+<div class="author-info">
+<h4>Milena Mendonça</h4>
+<p>Milena Mendonça é psicóloga, especialista em Psicologia Organizacional e do Trabalho, com mais de 20 anos de experiência em Gestão de Pessoas e Desenvolvimento Humano e Organizacional. Fundadora da AliaRH Gente &amp; Gestão e LinkedIn Top Voice, atua como consultora de RH, palestrante, Business Influencer e mentora de líderes, executivos e profissionais de RH. Sua atuação é voltada especialmente ao desenvolvimento de lideranças, cultura organizacional e construção de ambientes que conectem pessoas, estratégia e resultados.</p>
+<a href="https://www.linkedin.com/in/milenamendoncarh/" target="_blank" rel="noopener" class="btn-linkedin">Conectar no LinkedIn</a>
+</div>
+</div>
 
 <section class="related-articles-section">
 <h3 class="section-title" style="margin-top: 40px; font-size: 22px;">Recomendados para você</h3>
