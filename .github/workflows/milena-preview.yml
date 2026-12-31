@@ -1,0 +1,25 @@
+name: Validar opinião Milena
+on:
+  push:
+    branches: [homologacao/milena-metas-20261231]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install renderer
+        run: npm install --no-save playwright
+      - name: Verify site and article
+        run: |
+          python3 -m http.server 8100 > /tmp/milena-http.log 2>&1 &
+          node scripts/verify-milena-preview.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: milena-preview
+          path: /tmp/milena-preview/*.png
+          retention-days: 1
