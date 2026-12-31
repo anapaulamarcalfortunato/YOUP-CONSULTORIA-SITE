@@ -1,0 +1,62 @@
+name: Homologação editorial 31-12
+on:
+  push:
+    branches: ['homologacao/noticias-20261231']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar renderer
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verificar as duas páginas
+        run: |
+          mkdir -p qa-editorial-3112
+          python3 -m http.server 8260 --bind 127.0.0.1 > /tmp/youp-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const articles=[{"slug":"materia-contrato-primeiro-emprego-lei-15601-2026.html","title":"Nova lei cria contrato de primeiro emprego para jovens de 18 a 29 anos","asset":"assets/editorial/2026-12-31/primeiro-emprego.jpg","related":"https://www.youpconsultoria.com/materia-desemprego-jovem-aprendiz-carreira-fgr-incorporacoes.html","sources":["https://www.in.gov.br/en/web/dou/-/lei-n-15.601-de-28-de-dezembro-de-2026-753054869","https://www12.senado.leg.br/noticias/materias/2026/12/29/promulgada-lei-que-institui-contrato-de-primeiro-emprego","https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1"],"paras":["A Lei nº 15.601, de 28 de dezembro de 2026, instituiu na Consolidação das Leis do Trabalho (CLT) o contrato de primeiro emprego. A norma foi promulgada após a rejeição do veto integral ao projeto pelo Congresso Nacional e publicada no Diário Oficial da União em 29 de dezembro, data em que entrou em vigor.","A modalidade abrange pessoas de 18 a 29 anos que não tenham tido vínculo formal de emprego anteriormente e estejam matriculadas, tenham concluído determinados cursos ou se enquadrem nas condições de retorno aos estudos previstas na norma. A lei não considera os contratos de experiência, o trabalho intermitente e o trabalho avulso como vínculos anteriores impeditivos. Para os jovens abrangidos pela regra de retorno aos estudos, o prazo para comprovar matrícula e voltar efetivamente às aulas é de dois meses após a contratação.","Os contratos devem corresponder a vagas novas, calculadas a partir da média de empregados registrada na folha de pagamento de janeiro a dezembro do ano anterior. Em regra, o limite é de 10% do quadro médio, com regras específicas para empresas de até dez empregados (uma contratação) e de 11 a 20 empregados (duas). A lei também exige a manutenção do quadro médio usado como referência durante o ano civil seguinte à base de cálculo.","O vínculo terá duração de seis a 24 meses e poderá ser renovado até três vezes, respeitando o limite total. Empregador e empregado podem concordar em convertê-lo em contrato por prazo indeterminado. O FGTS terá alíquotas de 2% para microempresas, 4% para empresas de pequeno porte e entidades especificadas na lei, e 6% para os demais empregadores. A norma estabelece contribuição patronal de 10% para essa modalidade, com exceção dos MEIs e das empresas optantes pelo Simples Nacional quanto à redução prevista.","A lei atribui ao Ministério do Trabalho e Emprego a fiscalização e a edição de normas complementares, inclusive sobre hipóteses de rescisão a serem disciplinadas pelo Executivo. Também é necessário observar os limites de jornada aplicáveis à empresa, inclusive a redução constitucional em vigor, sem tomar a referência de 44 horas do dispositivo como autorização automática para ultrapassar as regras gerais. A modalidade não elimina as exigências de planejamento do quadro, seleção, integração e acompanhamento dos novos profissionais. As empresas devem conferir a aplicação das regras com suas áreas de RH, departamento pessoal e jurídico."]},{"slug":"materia-salario-minimo-2027-1743-reajuste-folha.html","title":"Salário mínimo de R$ 1.743 entra em vigor em 1º de janeiro de 2027","asset":"assets/editorial/2026-12-31/salario-minimo-2027.jpg","related":"https://www.youpconsultoria.com/coluna-gilmara-diniz-reducao-da-jornada-lideranca.html","sources":["https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm","https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1"],"paras":["O salário mínimo nacional passará de R$ 1.621 para R$ 1.743 em 1º de janeiro de 2027. O reajuste de R$ 122 corresponde a aproximadamente 7,53% em termos nominais. O valor foi estabelecido pelo Decreto nº 13.219, assinado em 23 de dezembro e publicado naquele dia em edição extra do Diário Oficial da União.","Além do mínimo mensal, o decreto define o valor diário em R$ 58,10. O valor da hora será de R$ 8,30 a partir de janeiro, considerado o divisor 210, e de R$ 8,72 a partir de 16 de dezembro de 2027, quando o divisor previsto passa a ser 200. Os divisores decorrem da regulamentação da redução gradual da jornada de trabalho.","O novo piso nacional deve ser considerado no orçamento e no processamento da remuneração dos trabalhadores alcançados pelo salário mínimo. A variação de R$ 122 representa a diferença mensal bruta no salário-base de quem recebe exatamente o piso nacional anterior, antes de considerar encargos ou outras parcelas. Não equivale ao aumento total do custo de pessoal de uma empresa, que depende da composição do quadro, do regime aplicável e das demais obrigações.","O reajuste do mínimo nacional também não implica, por si só, a aplicação automática do mesmo percentual a todas as faixas salariais. Equipes de RH e departamento pessoal precisam identificar os pisos legais, profissionais ou coletivos pertinentes a cada categoria e verificar as regras contratuais e de negociação vigentes. Essa distinção é relevante para que o planejamento de 2027 não confunda o mínimo nacional com remunerações definidas por outros instrumentos.","A mudança entra em vigor no primeiro dia de 2027 e coincide com um calendário de adaptação às novas jornadas. A atualização dos parâmetros de folha, o acompanhamento de convenções coletivas e a revisão do orçamento de pessoal são pontos para a gestão das organizações. A avaliação dos efeitos de cada mudança deve considerar os trabalhadores abrangidos, sem inferir aumentos para cargos de liderança ou faixas remuneratórias acima do mínimo a partir do decreto isoladamente."]}];
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const base='http://127.0.0.1:8260/';
+            const index=fs.readFileSync('index.html','utf8');
+            const sitemap=fs.readFileSync('sitemap.xml','utf8');
+            for(const a of articles) {
+              assert.equal((index.match(new RegExp('href="'+a.slug+'"','g'))||[]).length,1);
+              assert.equal(sitemap.split('https://www.youpconsultoria.com/'+a.slug).length,2);
+              for(const width of [1440,390]) {
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+                await page.goto(base+a.slug,{waitUntil:'domcontentloaded'});
+                await page.locator('#header-global .article-nav').waitFor({state:'visible',timeout:15000});
+                await page.locator('.article-hero img').evaluate(e=>e.decode());
+                assert.equal(await page.locator('h1').count(),1);
+                assert.equal(await page.locator('h1').innerText(),a.title);
+                const p=await page.locator('#conteudo-artigo > p').allTextContents();
+                a.paras.forEach(x=>assert(p.includes(x),x));
+                assert.equal(await page.locator('.article-hero img').evaluate(i=>i.complete && i.naturalWidth===1599),true);
+                assert.equal(await page.locator('.inline-related a').getAttribute('href'),a.related);
+                for(const url of a.sources) assert(await page.locator('#conteudo-artigo a[href="'+url+'"]').count()===1);
+                const sizes=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,view:innerWidth,main:document.querySelector('.article-main').getBoundingClientRect().width}));
+                assert(sizes.doc<=sizes.view+1 && sizes.main<=sizes.view+1,JSON.stringify(sizes));
+                const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+                assert.equal(schema.headline,a.title); assert.equal(schema['@type'],'NewsArticle');
+                await page.screenshot({path:'qa-editorial-3112/'+a.slug+'-'+width+'.png',fullPage:true});
+                console.log('PASS',a.slug,width,sizes);
+                await page.close();
+              }
+            }
+            await browser.close();
+          })().catch(err=>{console.error(err);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-editorial-3112
+          path: qa-editorial-3112/
