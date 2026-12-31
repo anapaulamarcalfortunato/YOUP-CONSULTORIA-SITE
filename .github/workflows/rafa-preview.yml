@@ -1,0 +1,23 @@
+name: Preview Rafa Ribeiro
+on:
+  push:
+    branches: [homologacao/rafa-ribeiro-20261231]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install verification renderer
+        run: npm install --no-save playwright
+      - name: Inspect responsive card
+        run: node scripts/verify-rafa-preview.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rafa-preview
+          path: /tmp/rafa-preview/*.png
+          retention-days: 1
