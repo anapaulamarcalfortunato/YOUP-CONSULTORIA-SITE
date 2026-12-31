@@ -124,15 +124,16 @@ p { margin-bottom: 28px; color: var(--texto-corpo); text-align: left; font-size:
 @media (max-width: 768px) { .article-nav { flex-direction: column; gap: 10px; padding: 10px 20px; height: auto; } .nav-actions { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap;} .btn-action { font-size: 9px; padding: 6px 10px; letter-spacing: 0; } #google_translate_element select { font-size: 9px; padding: 6px 10px; letter-spacing: 0; } .editorial-nav-wrapper { padding: 0 15px; } .editorial-nav { flex-direction: column; gap: 15px; padding: 15px 0; align-items: flex-start;} .filter-container { flex-wrap: wrap; gap: 10px; padding-bottom: 5px;} .article-main { padding: 40px 25px; margin-top: -60px; } h1 { font-size: 28px; } h2 { font-size: 21px; } .ultimas-colunas-grid { grid-template-columns: 1fr; } .footer-content { flex-direction: column; gap: 40px;} .footer-nav { flex-direction: column; gap: 30px;} .site-footer { padding: 50px 20px 100px; } .sticky-bottom-wrapper { max-width: 100%; } }
 
 /* BOX DA AUTORA — modelo editorial YOUP */
-.author-box { display: flex; align-items: flex-start; gap: 25px; background-color: var(--bg-destaque); border: 1px solid var(--borda-suave); padding: 40px; border-radius: 6px; margin-top: 80px; border-left: 4px solid var(--verde-youp); }
+.author-box { display: flex; align-items: flex-start; gap: 25px; background-color: var(--bg-destaque); border: 1px solid var(--borda-suave); padding: 40px; border-radius: 6px; margin-top: 80px; border-left: 4px solid var(--verde-youp); scroll-margin-top: 130px; }
 .author-box img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--dourado); flex-shrink: 0; }
 .author-info h4 { margin: 0 0 6px 0; color: var(--texto-titulo); font-size: 20px; font-weight: 700; }
 .author-info p { font-size: 14px; margin-bottom: 15px; color: #555; line-height: 1.7; text-align: justify; }
 .btn-linkedin { display: inline-block; background-color: #0077b5; color: #fff; padding: 10px 20px; text-decoration: none; font-size: 12px; font-weight: 700; border-radius: 4px; text-transform: uppercase; transition: background 0.3s; margin-top: 15px;}
 .btn-linkedin:hover { background-color: #005582; }
 @media (max-width: 768px) {
-.author-box { flex-direction: column; text-align: center; align-items: center; }
+.author-box { flex-direction: column; text-align: center; align-items: center; padding: 24px; gap: 18px; scroll-margin-top: 270px; }
 .author-box img { margin: 0 auto; }
+.author-info p { text-align: left; }
 }
 </style>
 <!-- YOUP-EDITORIAL YE-16119B6F-573 V1 -->
@@ -241,7 +242,7 @@ p { margin-bottom: 28px; color: var(--texto-corpo); text-align: left; font-size:
 </article>
 
 <!-- BOX DA AUTORA ESTÁTICO -->
-<div class="author-box">
+<div class="author-box" id="sobre-a-autora">
 <img src="https://lh3.googleusercontent.com/d/1ezglLJswi9hAeBqGMpv4YOEH_SNTCF_q" alt="Milena Mendonça" loading="lazy" width="120" height="120">
 <div class="author-info">
 <h4>Milena Mendonça</h4>
