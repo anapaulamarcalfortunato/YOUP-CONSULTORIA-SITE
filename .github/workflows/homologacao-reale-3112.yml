@@ -1,0 +1,58 @@
+name: Homologação Reale calor 31-12
+on:
+  push:
+    branches: ['homologacao/reale-calor-20261231']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar renderer
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verificar coluna e home
+        run: |
+          mkdir -p qa-reale
+          python3 -m http.server 8260 --bind 127.0.0.1 >/tmp/youp-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const slug="coluna-jose-reale-calor-excessivo-no-trabalho.html",title="Calor excessivo no trabalho: quando a temperatura se torna um risco e uma questão de direito?",url='https://www.youpconsultoria.com/'+slug,base='http://127.0.0.1:8260/';
+          (async()=>{
+            assert.equal(fs.readFileSync('index.html','utf8').split('href="'+slug+'"').length,2);
+            assert.equal(fs.readFileSync('sitemap.xml','utf8').split(url).length,2);
+            assert.equal(JSON.parse(fs.readFileSync('colunistas-artigos.json','utf8')).filter(x=>x.url===slug&&x.id_colunista==='jose-reale').length,1);
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            for(const width of [1440,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('https://res.cloudinary.com/zjtawxeg/')?route.continue():route.abort());
+              await page.goto(base+slug,{waitUntil:'domcontentloaded'});
+              await page.locator('#header-global .article-nav').waitFor({state:'visible',timeout:15000});
+              assert.equal(await page.locator('h1').innerText(),title);
+              assert.equal(await page.locator('#conteudo-artigo > h2').count(),6);
+              assert.equal(await page.locator('#conteudo-artigo li').count(),5);
+              assert.equal(await page.locator('#conteudo-artigo .inline-related-grid a').count(),2);
+              assert.equal(await page.locator('#sobre-o-autor h4').innerText(),'José Roberto Reale');
+              assert.equal(await page.locator('#sobre-o-autor a').getAttribute('href'),'https://www.linkedin.com/in/joserobertoreale/');
+              assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
+              const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());assert.equal(schema.author.name,'José Roberto Reale');
+              const sizes=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,view:innerWidth,main:document.querySelector('.article-main').getBoundingClientRect().width,fig:document.querySelector('.article-figure svg').getBoundingClientRect().width}));assert(sizes.doc<=sizes.view+1&&sizes.main<=sizes.view+1&&sizes.fig>0,JSON.stringify(sizes));
+              const hero=await page.locator('.article-hero').evaluate(async()=>{const i=new Image();i.src='assets/reale-calor-capa-20261231.jpg';await i.decode();return i.naturalWidth});assert(hero>1000);
+              await page.screenshot({path:'qa-reale/coluna-'+width+'.png',fullPage:true});
+              await page.locator('#sobre-o-autor').scrollIntoViewIfNeeded();await page.screenshot({path:'qa-reale/autor-'+width+'.png'});
+              await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
+              await page.locator('#ultimasColunasGrid a[href="'+slug+'"]').waitFor({state:'visible',timeout:15000});
+              console.log('PASS',width,sizes,hero);await page.close();
+            }
+            await browser.close();
+          })().catch(err=>{console.error(err);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-reale
+          path: qa-reale/
