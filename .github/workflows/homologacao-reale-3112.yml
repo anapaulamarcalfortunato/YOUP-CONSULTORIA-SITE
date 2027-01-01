@@ -42,7 +42,7 @@ jobs:
               const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());assert.equal(schema.author.name,'José Roberto Reale');
               const sizes=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,view:innerWidth,main:document.querySelector('.article-main').getBoundingClientRect().width,fig:document.querySelector('.article-figure svg').getBoundingClientRect().width}));assert(sizes.doc<=sizes.view+1&&sizes.main<=sizes.view+1&&sizes.fig>0,JSON.stringify(sizes));
               const hero=await page.locator('.article-hero').evaluate(async()=>{const i=new Image();i.src='assets/reale-calor-capa-20261231.jpg';await i.decode();return i.naturalWidth});assert(hero>1000);
-              await page.screenshot({path:'qa-reale/coluna-'+width+'.png',fullPage:true});
+              await page.locator('.inline-related-grid').scrollIntoViewIfNeeded();await page.locator('.inline-related-grid img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));await page.screenshot({path:'qa-reale/relacionados-'+width+'.png'});await page.screenshot({path:'qa-reale/coluna-'+width+'.png',fullPage:true});
               await page.locator('#sobre-o-autor').scrollIntoViewIfNeeded();await page.screenshot({path:'qa-reale/autor-'+width+'.png'});
               await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
               await page.locator('#ultimasColunasGrid a[href="'+slug+'"]').waitFor({state:'visible',timeout:15000});
